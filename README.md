@@ -36,7 +36,75 @@ tech-challenge-fase1/
 
 ## Como executar
 
-_Em construção._
+O script `src/treinar.py` carrega a base, treina o modelo final (regressão logística com as features `_worst`, sem `perimeter_worst` e `area_worst`), aplica o limiar de decisão 0,3, imprime as métricas no conjunto de teste e salva o modelo em `models/regressao_logistica.joblib`.
+
+### Pré-requisitos
+
+- [Git](https://git-scm.com/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) aberto, com o status **Engine running**
+  - No Windows, o Docker Desktop precisa do WSL 2. Se o instalador reclamar do recurso "Virtual Machine Platform", rode `wsl --install` num PowerShell **como administrador**, reinicie o computador e instale de novo.
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/mathnags/tech-challenge.git
+cd tech-challenge
+```
+
+Todos os comandos a seguir rodam nesta pasta (a raiz do projeto).
+
+### 2. Construir a imagem
+
+```bash
+docker build -t tech-challenge-fase1 .
+```
+
+### 3. Treinar o modelo
+
+```powershell
+# PowerShell (Windows)
+docker run --rm -v "${PWD}/models:/app/models" tech-challenge-fase1
+```
+
+```bash
+# Bash (Linux/macOS)
+docker run --rm -v "$(pwd)/models:/app/models" tech-challenge-fase1
+```
+
+O contêiner tem um sistema de arquivos próprio, e o `--rm` o apaga ao terminar. O volume (`-v`) liga a pasta `models/` local à pasta `models/` do contêiner, para que o modelo treinado fique salvo no seu computador. Sem ele, as métricas aparecem na tela, mas o arquivo se perde.
+
+### Resultado esperado
+
+```text
+Recall:    0.976
+Precisão:  0.976
+F1:        0.976
+Acurácia:  0.982
+[[71  1]
+ [ 1 41]]
+Modelo salvo em models/regressao_logistica.joblib
+```
+
+A matriz de confusão segue o padrão do scikit-learn: linhas são a classe real e colunas são a prevista, nesta ordem: benigno (0), maligno (1). No teste houve 1 falso negativo e 1 falso positivo em 114 pacientes.
+
+### Sem Docker (opcional)
+
+Com Python 3.15 instalado, na raiz do projeto:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows; no Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m src.treinar
+```
+
+### Notebooks
+
+Os notebooks em `notebooks/` (EDA e modelagem) usam bibliotecas que o script não precisa e que por isso não estão no `requirements.txt`. Para abri-los, instale também:
+
+```bash
+pip install shap matplotlib seaborn jupyter
+```
 
 ## Metodologia
 

@@ -170,7 +170,7 @@ O resultado é coerente com a EDA, em que tamanho e contorno eram os grupos que 
 2. **Base única e antiga:** os 569 pacientes vêm de uma só instituição (Universidade de Wisconsin, início dos anos 1990). Não há garantia de desempenho em outros hospitais, equipamentos de imagem ou populações, nem informação demográfica para verificar viés entre grupos de pacientes.
 3. **Malignos pequenos:** o modelo depende muito do tamanho do núcleo, e o único falso negativo do teste foi justamente um tumor maligno pequeno. É o perfil de paciente em que ele é menos confiável.
 4. **Limiar em grade grossa:** o limiar foi escolhido entre 0,2, 0,3, 0,4 e 0,5. Uma curva precisão-recall permitiria um ajuste mais fino.
-5. **Interpretação com ressalvas:** os sinais negativos de `fractal_dimension_worst` e `compactness_worst` foram atribuídos à colinearidade, mas a correlação entre essas duas features ainda não foi conferida diretamente.
+5. **Interpretação com ressalvas:** os sinais negativos de `fractal_dimension_worst` e `compactness_worst` vêm da colinearidade. No treino, `compactness_worst` tem r = 0,90 com `concavity_worst` e 0,81 com `concave points_worst` e com `fractal_dimension_worst`. O modelo divide o efeito desse grupo de forma entre as features, e os coeficientes individuais delas não devem ser lidos isoladamente.
 6. **Comparação limitada:** o SVM foi comparado só com hiperparâmetros padrão. Outros modelos ou ajustes poderiam ter desempenho diferente.
 
 ### Uso responsável
